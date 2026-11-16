@@ -1,5 +1,6 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useSearchParams, useNavigate } from 'react-router-dom'
+import { Eye, EyeOff } from 'lucide-react'
 import { api } from '../lib/api'
 import { SEO } from '../components'
 
@@ -10,26 +11,23 @@ export default function ResetPasswordPage() {
   const navigate = useNavigate()
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
+  const [accountType, setAccountType] = useState<'customer' | 'provider'>(() => {
+    const t = searchParams.get('type')
+    return (t === 'customer' || t === 'provider') ? t : 'customer'
+  })
+  const [showPassword, setShowPassword] = useState(false)
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false)
   const [status, setStatus] = useState<Status>('idle')
   const [message, setMessage] = useState('')
 
-  const token = searchParams.get('token') || ''
   const email = searchParams.get('email') || ''
-  const type = searchParams.get('type') || 'customer'
-
-  useEffect(() => {
-    if (!token || !email) {
-      setStatus('error')
-      setMessage('Invalid or missing reset link. Please request a new magic link.')
-    }
-  }, [token, email])
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault()
 
-    if (!token || !email) {
+    if (!email) {
       setStatus('error')
-      setMessage('Invalid reset link. Please request a new magic link.')
+      setMessage('Email is required to reset password.')
       return
     }
 
@@ -49,7 +47,7 @@ export default function ResetPasswordPage() {
     setMessage('')
 
     try {
-      const res = await api.resetPassword(email, token, password, confirmPassword, type)
+      const res = await api.resetPassword(email, password, confirmPassword, accountType)
       if (res.status) {
         setStatus('success')
         setMessage(res.message || 'Password reset successfully! You can now sign in.')
@@ -85,39 +83,84 @@ export default function ResetPasswordPage() {
               Create a new password for your account. Make sure it's secure and easy to remember.
             </p>
 
+            {/* Account type selector: Customer or Provider */}
+            <div className="rp-account-type">
+              <span className="rp-account-type__label">I am a</span>
+              <div className="rp-account-type__group" role="radiogroup" aria-label="Account type">
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={accountType === 'customer'}
+                  onClick={() => setAccountType('customer')}
+                  className={`rp-account-type__btn ${accountType === 'customer' ? 'rp-account-type__btn--active' : ''}`}
+                >
+                  Customer
+                </button>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={accountType === 'provider'}
+                  onClick={() => setAccountType('provider')}
+                  className={`rp-account-type__btn ${accountType === 'provider' ? 'rp-account-type__btn--active' : ''}`}
+                >
+                  Provider
+                </button>
+              </div>
+            </div>
+
             <form onSubmit={handleSubmit} className="rp-form" noValidate>
               <div className="rp-form__field">
                 <label htmlFor="rp-password" className="rp-form__label">
                   New Password
                 </label>
-                <input
-                  id="rp-password"
-                  type="password"
-                  className="rp-form__input"
-                  placeholder="Enter new password (min. 8 characters)"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  disabled={status === 'loading' || status === 'success'}
-                  required
-                  minLength={8}
-                />
+                <div className="rp-input-wrapper">
+                  <input
+                    id="rp-password"
+                    type={showPassword ? 'text' : 'password'}
+                    className="rp-form__input rp-form__input--with-toggle"
+                    placeholder="Enter new password (min. 8 characters)"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    disabled={status === 'loading' || status === 'success'}
+                    required
+                    minLength={8}
+                  />
+                  <button
+                    type="button"
+                    className="rp-toggle-password"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  >
+                    {showPassword ? <EyeOff size={18} strokeWidth={1.6} /> : <Eye size={18} strokeWidth={1.6} />}
+                  </button>
+                </div>
               </div>
 
               <div className="rp-form__field">
                 <label htmlFor="rp-confirm" className="rp-form__label">
                   Confirm Password
                 </label>
-                <input
-                  id="rp-confirm"
-                  type="password"
-                  className="rp-form__input"
-                  placeholder="Confirm your new password"
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  disabled={status === 'loading' || status === 'success'}
-                  required
-                  minLength={8}
-                />
+                <div className="rp-input-wrapper">
+                  <input
+                    id="rp-confirm"
+                    type={showConfirmPassword ? 'text' : 'password'}
+                    className="rp-form__input rp-form__input--with-toggle"
+                    placeholder="Confirm your new password"
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    disabled={status === 'loading' || status === 'success'}
+                    required
+                    minLength={8}
+                  />
+                  <button
+                    type="button"
+                    className="rp-toggle-password"
+                    onClick={() => setShowConfirmPassword((prev) => !prev)}
+                    aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
+                  >
+                    {showConfirmPassword ? <EyeOff size={18} strokeWidth={1.6} /> : <Eye size={18} strokeWidth={1.6} />}
+                  </button>
+                </div>
               </div>
 
               <button
@@ -141,7 +184,7 @@ export default function ResetPasswordPage() {
               <div className="rp-alert rp-alert--error" role="alert">
                 <strong>Something went wrong</strong>
                 <p>{message}</p>
-                {!token || !email ? (
+                {!email ? (
                   <button
                     type="button"
                     className="btn btn--ghost btn--sm"

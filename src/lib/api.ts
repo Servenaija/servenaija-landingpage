@@ -328,17 +328,16 @@ export const api = {
     })
   },
 
-  // ── Auth: Reset Password (via magic link token) ───────────────────
+  // ── Auth: Reset Password ──────────────────────────────────────────
   resetPassword(
     email: string,
-    token: string,
     password: string,
     confirmPassword: string,
     type: string,
   ): Promise<{ status: boolean; message: string }> {
     return request<{ status: boolean; message: string }>('/auth/reset-password', {
       method: 'POST',
-      body: JSON.stringify({ email, token, password, confirmPassword, type }),
+      body: JSON.stringify({ email, password, confirmPassword, type }),
     })
   },
 }

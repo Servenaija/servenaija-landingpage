@@ -514,3 +514,156 @@
 .mk-state { text-align: center; color: #4f6170; padding: 30px 0; margin: 0; display: grid; gap: 12px; justify-items: center; }
 .mk-state strong { color: #b3452f; font-size: 1rem; }
 .ct-form__error { margin: 0; padding: 10px 14px; border-radius: 10px; background: #fdf0ee; border: 1px solid #f3d2cb; color: #b3452f; font-size: 0.9rem; font-weight: 600; text-align: center; }
+
+/* ============================================================
+   RESET PASSWORD
+   ============================================================ */
+.rp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 420px;
+  margin: 24px auto 0;
+}
+
+.rp-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rp-form__label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #102332;
+}
+
+.rp-form__input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #c7d8d3;
+  border-radius: 10px;
+  font-size: 1rem;
+  background: #ffffff;
+  color: #102332;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rp-form__input:focus {
+  border-color: #0e7a4a;
+  box-shadow: 0 0 0 3px rgba(14, 122, 74, 0.15);
+}
+
+.rp-form__input:disabled {
+  background: #f0f4f2;
+  cursor: not-allowed;
+}
+
+/* Account type selector: Customer / Provider */
+.rp-account-type {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 auto 16px;
+  max-width: 420px;
+}
+.rp-account-type__label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #425363;
+  flex-shrink: 0;
+}
+.rp-account-type__group {
+  display: inline-flex;
+  border: 1px solid #c7d8d3;
+  border-radius: 10px;
+  background: #ffffff;
+}
+.rp-account-type__btn {
+  padding: 10px 18px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #425363;
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.rp-account-type__btn:hover {
+  background: #f1f9f5;
+}
+.rp-account-type__btn--active {
+  background: #0e7a4a;
+  color: #ffffff;
+}
+
+/* Show/hide password toggle */
+.rp-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.rp-form__input--with-toggle {
+  padding-right: 46px;
+}
+.rp-toggle-password {
+  position: absolute;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border: none;
+  background: transparent;
+  color: #627383;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+.rp-toggle-password:hover {
+  color: #0e7a4a;
+  background: #f1f9f5;
+}
+.rp-toggle-password:focus-visible {
+  outline: 2px solid #0e7a4a;
+  outline-offset: 2px;
+}
+
+.rp-alert {
+  max-width: 420px;
+  margin: 16px auto 0;
+  padding: 14px 18px;
+  border-radius: 10px;
+  text-align: left;
+}
+.rp-alert strong {
+  display: block;
+  margin-bottom: 4px;
+}
+.rp-alert p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.rp-alert__hint {
+  margin-top: 8px !important;
+  font-size: 0.85rem;
+  color: #425363;
+}
+.rp-alert--success {
+  background: #eaf7ee;
+  border: 1px solid #cdebd7;
+  color: #165B43;
+}
+.rp-alert--error {
+  background: #fdf0f0;
+  border: 1px solid #f5d5d5;
+  color: #c0392b;
+}
+.rp-alert--error .btn {
+  margin-top: 12px;
+}
