@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import ceo from '../assets/ceo.png'
 import GMD from '../assets/gmd.png'
-import coo from '../assets/coo.png';
 import ciso from '../assets/ciso.png'
 
 type Props = { className?: string }
@@ -20,13 +19,6 @@ const leaders = [
     bio: 'Seasoned professional passionate about operational excellence and business growth. He oversees the day-to-day management, strategic execution, and ensures alignment with the company\'s long-term vision and goals.',
     initials: 'CO',
     image: GMD,
-  },
-  {
-    name: 'Tosan Aig-Ohioma',
-    role: 'Chief Operating Officer (COO)',
-    bio: 'Operations strategist with expertise in process optimization, operational efficiency, and business scaling. She is responsible for driving seamless service delivery and ensuring ServeNaija\'s operations run at peak performance.',
-    initials: 'TA',
-    image: coo,
   },
   {
     name: 'Omamie Odiete',
